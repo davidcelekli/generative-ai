@@ -304,7 +304,7 @@ def compare_field_group(
 
     This is the schema-driven replacement for compare_financials, compare_vendor,
     and compare_header. Each group config specifies the section name and a list of
-    fields with their comparison type ("amount" or "string").
+    fields with their comparison type ("amount", "string" or "identifier").
     """
     section = group_config.get("section", "")
     gt_section = gt.get(section) or {}
@@ -324,6 +324,9 @@ def compare_field_group(
             match = amounts_match(gt_val, agent_val, tolerance)
         else:
             match = normalize_string(gt_val) == normalize_string(agent_val)
+            if not match and field_type == "identifier":
+                # Spaces only group the digits, as in compare_vendor
+                match = gt_val.replace(" ", "") == agent_val.replace(" ", "")
 
         if not match:
             all_match = False

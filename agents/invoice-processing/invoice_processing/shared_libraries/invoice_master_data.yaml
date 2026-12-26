@@ -385,7 +385,7 @@ eval_schema:
       section: "Vendor Information"
       fields:
         - { name: "Vendor Name", type: "string" }
-        - { name: "Tax ID", type: "string" }
+        - { name: "Tax ID", type: "identifier" }
 
     - id: "header"
       display_name: "Header Accuracy"
